@@ -1,8 +1,9 @@
 import Hero from "@/components/Hero";
 import Navbar from "@/components/Navbar";
 import Reveal from "@/components/Reveal";
+import About from "@/components/About";
 
-const sections = ["About", "Projects", "Contact"];
+const sections = ["Projects", "Contact"];
 
 export default function Home() {
   return (
@@ -10,6 +11,7 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
+        <About />
         {sections.map((title) => (
           <section key={title} id={title.toLowerCase()} className="flex min-h-screen items-center justify-center">
             <Reveal>
