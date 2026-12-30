@@ -8,7 +8,7 @@ export const content = {
   hero: {
     name: "Ardika Ghathfani",
     tagline: "Membangun Pengalaman Digital dengan Kode & Desain",
-    roles: ["Sistem Informasi", "Web Developer", "UI/UX"],
+    roles: ["Sistem Informasi", "Web Developer", "UI/UX", "Introvert"],
   },
   about: {
     title: "About Me",
@@ -17,14 +17,19 @@ export const content = {
     resume: "Download CV",
     photoAlt: "Foto Ardika Ghathfani",
     education: {
+      title: "Pendidikan",
       campus: "Universitas Jambi",
       major: "Sistem Informasi",
-      status: "Semester 5",
+      status: "Kota Jambi",
     },
     skills: [
       { category: "Bahasa", items: ["JavaScript", "HTML5", "CSS3", "SQL", "PHP", "Dart"] },
       { category: "Framework", items: ["React", "Next.js", "Laravel", "Tailwind CSS", "Flutter", "Framer Motion"] },
       { category: "Tools", items: ["Git", "Github", "VS Code", "Figma", "Thunder Client"] },
     ],
+    today: {
+      title: "Hari ini",
+      location: "WIB · Jambi",
+    },
   },
 };

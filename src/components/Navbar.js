@@ -13,7 +13,7 @@ export default function Navbar() {
         <a
           href={item.href}
           onClick={() => setIsOpen(false)}
-          className="hover:underline"
+          // className="hover:underline"
         >
           {item.label}
         </a>

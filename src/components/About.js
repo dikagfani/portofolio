@@ -1,9 +1,34 @@
 import Image from "next/image";
-import { Download, GraduationCap } from "lucide-react";
 import Reveal from "@/components/Reveal";
+import TodayCard from "@/components/TodayCard";
 import { content } from "@/data/content";
+import { Database, Download, GraduationCap, Layers, Zap } from "lucide-react";
+import { FaCss3Alt, FaFigma, FaGitAlt, FaGithub, FaHtml5, FaJs, FaPhp, FaReact } from "react-icons/fa6";
+import { SiDart, SiFlutter, SiFramer, SiLaravel, SiNextdotjs, SiTailwindcss } from "react-icons/si";
+import { VscVscode } from "react-icons/vsc";
+import CardTitle from "@/components/CardTitle";
 
-const card = "h-full rounded-3xl border-2 border-foreground p-6";
+const icons = {
+  JavaScript: FaJs,
+  HTML5: FaHtml5,
+  CSS3: FaCss3Alt,
+  SQL: Database,
+  PHP: FaPhp,
+  Dart: SiDart,
+  React: FaReact,
+  "Next.js": SiNextdotjs,
+  Laravel: SiLaravel,
+  "Tailwind CSS": SiTailwindcss,
+  Flutter: SiFlutter,
+  "Framer Motion": SiFramer,
+  Git: FaGitAlt,
+  Github: FaGithub,
+  "VS Code": VscVscode,
+  Figma: FaFigma,
+  "Thunder Client": Zap,
+};
+
+const card = "h-full rounded-3xl border border-foreground/15 p-6";
 
 export default function About() {
   const { about } = content;
@@ -14,7 +39,13 @@ export default function About() {
         <h2 className="mb-10 text-5xl font-bold uppercase md:text-7xl">{about.title}</h2>
       </Reveal>
 
-      <div className="grid gap-6 md:grid-cols-3">
+      <div className="grid gap-5 md:grid-cols-3">
+        <Reveal className="md:row-span-2">
+          <div className="relative h-full min-h-96 overflow-hidden rounded-3xl border border-foreground/15">
+            <Image src="/foto.png" alt={about.photoAlt} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
+          </div>
+        </Reveal>
+
         <Reveal className="md:col-span-2">
           <div className={card}>
             <h3 className="text-2xl font-bold">{about.greeting}</h3>
@@ -25,34 +56,39 @@ export default function About() {
           </div>
         </Reveal>
 
-        <Reveal delay={0.15}>
-          <div className="relative h-full min-h-80 overflow-hidden rounded-3xl border-2 border-foreground">
-            <Image src="/foto.png" alt={about.photoAlt} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover object-top" />
-          </div>
-        </Reveal>
-
-        <Reveal>
+        <Reveal delay={0.1}>
           <div className={card}>
-            <GraduationCap />
+            <CardTitle icon={GraduationCap} text={about.education.title} />
             <p className="mt-6 text-sm text-muted">{about.education.campus}</p>
-            <h3 className="text-xl font-bold">{about.education.major}</h3>
-            <p className="mt-2 text-sm">{about.education.status}</p>
-          </div>
+            <p className="text-2xl font-bold">{about.education.major}</p>
+            <p className="mt-2 text-sm text-muted">{about.education.status}</p>          </div>
         </Reveal>
 
-        <Reveal className="md:col-span-2" delay={0.15}>
+        <Reveal delay={0.2}>
+          <TodayCard {...about.today} />
+        </Reveal>
+
+        <Reveal className="md:col-span-3">
           <div className={card}>
-            <h3 className="text-xl font-bold uppercase">Tech Stack</h3>
-            {about.skills.map((group) => (
-              <div key={group.category} className="mt-4">
-                <p className="text-xs font-bold uppercase text-muted">{group.category}</p>
-                <ul className="mt-2 flex flex-wrap gap-2">
-                  {group.items.map((item) => (
-                    <li key={item} className="rounded-lg border border-foreground/20 px-3 py-1 text-sm">{item}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+            <CardTitle icon={Layers} text="Tech Stack" />
+            <div className="mt-4 grid gap-4 sm:grid-cols-3">
+              {about.skills.map((group) => (
+                <div key={group.category} className="rounded-2xl bg-foreground/5 p-4">
+                  <p className="text-xs font-bold uppercase text-muted">{group.category}</p>
+                  <ul className="mt-3 flex flex-wrap gap-2">
+                    {group.items.map((item) => {
+                      const Icon = icons[item];
+                      return (
+                        <li key={item} className="flex items-center gap-2 rounded-xl border border-foreground/15 bg-background px-3 py-2 text-sm">
+                          {Icon && <Icon className="size-4" />}
+                          {item}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              ))}
+            </div>
           </div>
         </Reveal>
       </div>
